@@ -34,9 +34,7 @@ export default function Index() {
     "loading",
   );
 
-  const FILTERS = ["All", "Short", "Medium", "Long"] as const;
-  type Filter = (typeof FILTERS)[number];
-  const [filter, setFilter] = useState<Filter>("All");
+  //const [filter, setFilter] = useState<Filter>("All");
   const [attempt, setAttempt] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
   const router = useRouter();
@@ -70,10 +68,6 @@ export default function Index() {
       ignore = true;
     };
   }, [attempt]);
-
-  useEffect(() => {
-    fetchWorkouts();
-  }, [filter]);
 
   function retry() {
     setStatus("loading");
@@ -116,7 +110,7 @@ export default function Index() {
       ItemSeparatorComponent={() => (
         <View style={{ height: Spacing.md }}></View>
       )}
-      ListHeaderComponent={() => (
+      ListHeaderComponent={
         <View>
           <View
             style={{ flexDirection: "row", justifyContent: "space-between" }}
@@ -191,17 +185,19 @@ export default function Index() {
           </View>
           <View
             style={{
+              flexWrap: "wrap",
               flexDirection: "row",
               gap: Spacing.md,
               marginBottom: Spacing.lg,
             }}
           >
             {/* {FILTERS.map((f) => (
-              <FilterCard key={f} title={f} workouts={}/>
+              <FilterCard key={f} title={f} />
             ))} */}
           </View>
         </View>
-      )}
+      }
     />
+    
   );
 }

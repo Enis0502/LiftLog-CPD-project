@@ -11,7 +11,7 @@ export default function confirmDelete({
   workout,
   setWorkouts,
 }: ConfirmDeleteProps) {
-  Alert.alert("Delete workout?", `${workout.name} will be deleted.`, [
+  Alert.alert("Delete workout?", `Workout "${workout.name}" will be deleted.`, [
     { text: "Cancel", style: "cancel" },
     {
       text: "Delete",

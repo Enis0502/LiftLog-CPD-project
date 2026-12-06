@@ -73,7 +73,11 @@ export default function WorkoutDetailsScreen() {
           </Text>
           <View style={{ gap: Spacing.sm }}>
             {selectedWorkout.exercise.map((ex) => (
-              <ExerciseCard key={ex.id} exercise={ex} onPress={() => {}}></ExerciseCard>
+              <ExerciseCard
+                key={ex.id}
+                exercise={ex}
+                onPress={() => {}}
+              ></ExerciseCard>
             ))}
           </View>
 
@@ -89,15 +93,20 @@ export default function WorkoutDetailsScreen() {
           ></Stack.Screen>
           <Pressable
             onPress={() => {
-              router.canGoBack() ? router.back() : router.replace("/");
+              router.canGoBack()
+                ? router.back()
+                : router.replace("/(tabs)/(workouts)");
             }}
-            style= {({pressed}) => [styles.button, {
+            style={({ pressed }) => [
+              styles.button,
+              {
                 opacity: pressed ? 0.6 : 1,
                 backgroundColor: theme.buttonSecondary,
-                marginTop: Spacing.md
-            }]}
+                marginTop: Spacing.md,
+              },
+            ]}
           >
-            <Text style={{color:theme.text.primary}}>Back to the list</Text>
+            <Text style={{ color: theme.text.primary }}>Back to the list</Text>
           </Pressable>
         </ScrollView>
       )}

@@ -28,7 +28,7 @@ export default function NotFound() {
           },
         ]}
       >
-        <Link href="/" replace>
+        <Link href="/(tabs)/(workouts)" replace>
           Go to Home page
         </Link>
       </Pressable>

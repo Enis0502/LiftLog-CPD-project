@@ -3,6 +3,23 @@ import { useTheme } from "@/hooks/useTheme";
 import { Link, Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 
+/*
+may need updates later
+
+Root Stack src/app/_layout.tsx
+├── (tabs) Tabs src/app/(tabs)/_layout.tsx
+│ ├── (workouts) Stack src/app/(tabs)/(workouts)/_layout.tsx
+│ │ ├── index My workouts
+│ │ └── workout/[id] Workout details
+│ └── stats Stack src/app/(tabs)/profile/_layout.tsx
+│ └── index Stats
+├── about About LiftLog
+├── new-workout New Workout (modal)
+├── +not-found
+├── login
+└── register
+*/
+
 export default function RootLayout() {
   const theme = useTheme();
   return (
@@ -32,6 +49,16 @@ export default function RootLayout() {
           }}
         />
         <Stack.Screen name="about" options={{ title: "About" }} />
+        <Stack.Screen name="tabs" options={{ title: "aaaa" }}></Stack.Screen>
+        <Stack.Screen
+          name="workout"
+          options={{ title: "opcije" }}
+        ></Stack.Screen>
+
+        <Stack.Screen
+          name="(tabs)"
+          options={{ headerShown: false }}
+        ></Stack.Screen>
       </Stack>
     </>
   );
