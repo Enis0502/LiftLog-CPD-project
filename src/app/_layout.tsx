@@ -1,7 +1,8 @@
 import { FontSize } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
-import { Link, Stack } from "expo-router";
+import { Link, router, Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { Pressable, Text } from "react-native";
 
 /*
 may need updates later
@@ -19,6 +20,10 @@ Root Stack src/app/_layout.tsx
 ├── login
 └── register
 */
+
+export const unstable_settings = {
+  initialRouteName: "(tabs)",
+};
 
 export default function RootLayout() {
   const theme = useTheme();
@@ -58,6 +63,40 @@ export default function RootLayout() {
         <Stack.Screen
           name="(tabs)"
           options={{ headerShown: false }}
+        ></Stack.Screen>
+
+        <Stack.Screen
+          name="new-workout"
+          options={{
+            title: "Add new workout",
+            presentation: "modal",
+            headerLeft: () => (
+              <Pressable
+                style={{ minWidth: 50, alignItems: "center" }}
+                hitSlop={{ top: 15, bottom: 15 }}
+                onPress={() => {
+                  router.canGoBack()
+                    ? router.back()
+                    : router.replace("/(tabs)/(workouts)");
+                }}
+              >
+                <Text style={{ color: theme.text.primary }}>Cancel</Text>
+              </Pressable>
+            ),
+            headerRight: () => (
+              <Pressable
+                style={{ minWidth: 50, alignItems: "center" }}
+                hitSlop={{ top: 15, bottom: 15 }}
+                onPress={() => {
+                  router.canGoBack()
+                    ? router.back()
+                    : router.replace("/(tabs)/(workouts)");
+                }}
+              >
+                <Text style={{ color: theme.text.primary }}>Done</Text>
+              </Pressable>
+            ),
+          }}
         ></Stack.Screen>
       </Stack>
     </>

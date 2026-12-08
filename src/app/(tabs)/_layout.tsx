@@ -10,8 +10,8 @@ export default function TabsLayout() {
       iconColor={{ default: theme.background, selected: theme.text.highlight }}
     >
       <NativeTabs.Trigger name="(workouts)">
-        <NativeTabs.Trigger.Label>Hikes</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="figure.hiking" md="hiking" />
+        <NativeTabs.Trigger.Label>Workouts</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="figure.run" md="hiking" />
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="profile">

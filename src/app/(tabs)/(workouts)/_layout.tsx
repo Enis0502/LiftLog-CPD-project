@@ -3,6 +3,11 @@ import { useHeaderOptions } from "@/hooks/use-header-options";
 import { useTheme } from "@/hooks/useTheme";
 import { Link, Stack } from "expo-router";
 
+
+export const unstable_settings = {
+  initialRouteName: "index",
+};
+
 export default function WorkoutsLayout() {
   const headerOptions = useHeaderOptions();
   const theme = useTheme();

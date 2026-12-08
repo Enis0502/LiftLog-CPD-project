@@ -7,7 +7,8 @@ import { useTheme } from "@/hooks/useTheme";
 import { styles } from "@/style/styles";
 import { Workout } from "@/types";
 import confirmDelete from "@/utils/confirmDelete";
-import { useRouter } from "expo-router";
+import Feather from "@expo/vector-icons/Feather";
+import { Link, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -195,9 +196,26 @@ export default function Index() {
               <FilterCard key={f} title={f} />
             ))} */}
           </View>
+          <View
+            style={{
+              backgroundColor: theme.cardBackground,
+              width: 50,
+              borderRadius: 100,
+              alignItems: "center",
+              marginBottom: Spacing.md,
+            }}
+          >
+            <Link href={"/new-workout"}>
+              <Feather
+                name="plus"
+                style={{color:theme.text.highlight}}
+                size={30}
+              ></Feather>
+            </Link>
+        
+          </View>
         </View>
       }
     />
-    
   );
 }

@@ -1,3 +1,4 @@
+import AboutCard from "@/components/AboutCard";
 import ProfileAvatar from "@/components/ProfileAvatar";
 import { Spacing } from "@/constants/theme";
 import { workouts } from "@/data/workouts";
@@ -20,27 +21,27 @@ export default function Profile() {
         justifyContent: "center",
         alignItems: "center",
         padding: Spacing.md,
+        gap: Spacing.md,
       }}
     >
       <ProfileAvatar name="enis" surname="bulbulusic" />
       <Text style={[styles.t2, { color: theme.text.primary }]}>Enis</Text>
-      <Text style={{ color: theme.text.secondary }}>
+      <Text style={{ color: theme.text.secondary, marginBottom: Spacing.md }}>
         enis.bulbulusic@stu.ibu.edu.ba
       </Text>
       <View
         style={{
           flexDirection: "row",
           alignItems: "center",
-          alignSelf: "stretch",
           paddingVertical: Spacing.md,
           borderTopWidth: 1,
           borderBottomWidth: 1,
           borderColor: theme.text.secondary,
+          marginBottom: Spacing.md,
         }}
       >
         <View style={{ flex: 1, alignItems: "center" }}>
           <Text style={[styles.t2, { color: theme.text.primary }]}>
-            {" "}
             {workouts.length}
           </Text>
           <Text style={{ color: theme.text.secondary }}>workouts</Text>
@@ -70,13 +71,35 @@ export default function Profile() {
         />
 
         <View style={{ flex: 1, alignItems: "center" }}>
-          <Text style={[styles.t2, { color: theme.text.primary }]}>
+          <Text style={[styles.t2, { color: theme.text.highlight }]}>
             {longest && (
-              <Link href={`/workout/${longest.id}`}>{longest ? formatDuration(longest.duration) : "-"}</Link>
+              <Link href={`/workout/${longest.id}`}>
+                {longest ? formatDuration(longest.duration) : "-"}
+              </Link>
             )}
           </Text>
           <Text style={{ color: theme.text.secondary }}>longest</Text>
         </View>
+      </View>
+      <View
+        style={{
+          width: "100%",
+          gap: Spacing.sm,
+        }}
+      >
+        <Text style={[styles.t3, { color: theme.text.primary }]}>
+          Preferences
+        </Text>
+        <AboutCard
+          icon="settings"
+          title="Weight unit"
+          text="Used across your workouts"
+        />
+        <AboutCard
+          icon="user"
+          title="Weight unit"
+          text="Used across your workouts"
+        />
       </View>
     </ScrollView>
   );
