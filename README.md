@@ -55,9 +55,17 @@ Join our community of developers creating universal apps.
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
 
+<<<<<<< HEAD
 | Field | Input | Keyboard | Rule |
 |---|---|---|---|
 | Workout name | text | default | required |
 | Duration | number | numeric | required |
 | Reps | number | numeric | required |
 | Weight | number | decimal-pad | required |
+=======
+## Screenshot of tabs:
+<img width="944" height="2042" alt="cd7e2529-aa75-45df-a27d-e117818e4546" src="https://github.com/user-attachments/assets/7e81f6e0-3407-4eb7-bd22-c6a4722e41d9" />
+<img width="944" height="2042" alt="09247a2e-765e-47fe-b5f2-fe6d8cd36994" src="https://github.com/user-attachments/assets/3876bd5b-0848-483a-9e45-fbcaa66eef4a" />
+<img width="944" height="2042" alt="89f9670c-da90-4dd6-aa54-4efdc4f7935d" src="https://github.com/user-attachments/assets/726ce030-d40c-4272-9893-f9b9e921cdca" />
+
+>>>>>>> ce2f1a1e677c128895f94c42a2376f772c51e55d
