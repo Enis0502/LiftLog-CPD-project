@@ -8,6 +8,7 @@ export const Colors = {
       primary: "#1b1f1a",
       secondary: "#6b7268",
       highlight: "#4f7a00",
+      danger: "#c70606"
     },
   },
   dark: {
@@ -19,6 +20,7 @@ export const Colors = {
       primary: "#f6f7f4",
       secondary: "#7e847c",
       highlight: "#d7ff54",
+      danger: "#c70606"
     },
   },
 } as const;

@@ -1,3 +1,4 @@
+import { WorkoutFormValues } from "@/app/new-workout";
 import { Workout } from "@/types";
 import { workouts } from "./workouts";
 
@@ -13,4 +14,9 @@ export async function fetchWorkouts(
 
 export function getWorkout(id: string): Workout | undefined {
   return workouts.find((w) => String(w.id) === id);
+}
+
+export async function saveWorkout(params: WorkoutFormValues) {
+  await wait(600);
+  
 }

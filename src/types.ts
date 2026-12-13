@@ -13,6 +13,7 @@ export type Workout = {
     id: number,
     name: string,
     duration: number, //in seconds
-    exercise : Exercise[] 
+    exercise : Exercise[],
+    notes?: string  
 }
 

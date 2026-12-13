@@ -82,20 +82,7 @@ export default function RootLayout() {
               >
                 <Text style={{ color: theme.text.primary }}>Cancel</Text>
               </Pressable>
-            ),
-            headerRight: () => (
-              <Pressable
-                style={{ minWidth: 50, alignItems: "center" }}
-                hitSlop={{ top: 15, bottom: 15 }}
-                onPress={() => {
-                  router.canGoBack()
-                    ? router.back()
-                    : router.replace("/(tabs)/(workouts)");
-                }}
-              >
-                <Text style={{ color: theme.text.primary }}>Done</Text>
-              </Pressable>
-            ),
+            )
           }}
         ></Stack.Screen>
       </Stack>
