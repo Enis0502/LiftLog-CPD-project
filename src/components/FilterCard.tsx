@@ -1,19 +1,49 @@
+import { Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
-import { styles } from "@/style/styles";
 import { Pressable, Text } from "react-native";
 
-type workoutProp = { title: string };
+type Props = {
+  title: string;
+  selected: boolean;
+  onPress: () => void;
+};
 
-export default function FilterCard({ title }: workoutProp) {
+export default function FilterCard({
+  title,
+  selected,
+  onPress,
+}: Props) {
   const theme = useTheme();
+
   return (
     <Pressable
-      onPress={() => {
-        console.log("filter pressed");
-      }}
-      style={[styles.filterButtons, { backgroundColor: theme.text.secondary }]}
+      onPress={onPress}
+      accessibilityRole="radio"
+      accessibilityState={{ checked: selected }}
+      style={({ pressed }) => ({
+        flexGrow: 1,
+        minHeight: 48,
+        paddingHorizontal: 12,
+        paddingVertical: Spacing.sm,
+        borderRadius: 24,
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: selected
+          ? theme.text.highlight
+          : theme.cardBackground,
+        opacity: pressed ? 0.75 : 1,
+      })}
     >
-      <Text style={{ color: theme.text.primary }}>{title}</Text>
+      <Text
+        style={{
+          color: selected
+            ? theme.background
+            : theme.text.primary,
+          fontWeight: selected ? "700" : "400",
+        }}
+      >
+        {title}
+      </Text>
     </Pressable>
   );
 }

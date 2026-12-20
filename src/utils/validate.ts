@@ -1,43 +1,116 @@
-import { WorkoutFormValues } from "@/app/new-workout";
+import { WorkoutFormValues } from "@/types";
+import { DraftExercise, DraftSet, INTENSITIES } from "@/types";
 
-export type WorkoutFormErrors = Partial<
-  Record<keyof WorkoutFormValues, string>
->;
+export type SetErrors = {
+  kg?: string;
+  reps?: string;
+};
+
+export type ExerciseErrors = {
+  name?: string;
+  setsError?: string;
+  sets?: Record<number, SetErrors>;
+};
+
+export type WorkoutFormErrors = {
+  name?: string;
+  duration?: string;
+  exercisesError?: string;
+  exercises?: Record<number, ExerciseErrors>;
+  intensity?: string;
+};
+
+function isPositiveInteger(input: string): boolean {
+  const text = input.trim();
+
+  return /^[1-9]\d*$/.test(text) && Number.isSafeInteger(Number(text));
+}
+
+function validateSet(set: DraftSet): SetErrors {
+  const errors: SetErrors = {};
+
+  const kg = set.kg.trim().replace(",", ".");
+
+  if (!kg) {
+    errors.kg = "Enter a weight.";
+  } else if (
+    !/^(0|[1-9]\d*)(\.\d{1,2})?$/.test(kg) ||
+    !Number.isFinite(Number(kg))
+  ) {
+    errors.kg = "Use 0 or more with up to 2 decimals.";
+  }
+
+  if (!set.reps.trim()) {
+    errors.reps = "Enter reps.";
+  } else if (!isPositiveInteger(set.reps)) {
+    errors.reps = "Use a whole number above 0.";
+  }
+
+  return errors;
+}
+
+function validateExercise(exercise: DraftExercise): ExerciseErrors {
+  const errors: ExerciseErrors = {};
+
+  const name = exercise.name.trim();
+
+  if (!name) {
+    errors.name = "Enter an exercise name.";
+  } else if (name.length > 60) {
+    errors.name = "Use at most 60 characters.";
+  }
+
+  if (exercise.sets.length === 0) {
+    errors.setsError = "Add at least one set.";
+  }
+
+  for (const set of exercise.sets) {
+    const setErrors = validateSet(set);
+
+    if (Object.keys(setErrors).length > 0) {
+      if (errors.sets === undefined || errors.sets === null) {
+        errors.sets = {};
+      }
+      errors.sets[set.id] = setErrors;
+    }
+  }
+
+  return errors;
+}
 
 export function validateWorkout(values: WorkoutFormValues): WorkoutFormErrors {
   const errors: WorkoutFormErrors = {};
-  const workoutName = values.name.trim();
-  const exerciseName = values.exercise.trim();
-  const duration = Number(values.duration);
-  const set = Number(values.set);
-  const kgPattern = /^(0|[1-9]\d*)(\.\d{1,2})?$/;
 
-  if (!workoutName) errors.name = "Enter a valid name";
-  else if (workoutName.length > 60) errors.name = "Workout name too long";
+  const name = values.name.trim();
 
-  if (!exerciseName) errors.exercise = "Enter an exercise name";
-  else if (exerciseName.length > 60) errors.exercise = "Exercise name too long";
-
-  if (Number(values.duration) < 1 || !values.duration)
-    errors.duration = "Workout must have valid duration.";
-  else if (Number(values.duration[0]) === 0)
-    errors.duration = "Duration must not start with 0";
-  else if (Number.isNaN(duration))
-    errors.duration = "Enter a number, not a word";
-
-  if (Number(values.set) < 1 || !values.set)
-    errors.set = "Workout must have valid number of sets.";
-  else if (Number(values.set[0]) === 0)
-    errors.set = "Sets must not start with 0";
-  else if (Number.isNaN(set)) errors.set = "Enter a number, not a word";
-
-  //i used regex for this
-  if (!values.kg.trim()) {
-    errors.kg = "Weight is required.";
-  } else if (!kgPattern.test(values.kg)) {
-    errors.kg = "Enter a valid weight (e.g. 10 or 10.5).";
-  } else if (Number(values.kg) <= 0) {
-    errors.kg = "Weight must be greater than zero.";
+  if (!name) {
+    errors.name = "Enter a workout name.";
+  } else if (name.length > 60) {
+    errors.name = "Use at most 60 characters.";
   }
+
+  if (!values.duration.trim()) {
+    errors.duration = "Enter the workout duration.";
+  } else if (!isPositiveInteger(values.duration)) {
+    errors.duration = "Enter a whole number of minutes above 0.";
+  }
+
+  if (!values.intensity || !INTENSITIES.includes(values.intensity)) {
+    errors.intensity = "Choose a workout intensity.";
+  }
+
+  if (values.exercises.length === 0) {
+    errors.exercisesError = "Add at least one exercise.";
+  }
+
+  for (const exercise of values.exercises) {
+    const exerciseErrors = validateExercise(exercise);
+
+    if (Object.keys(exerciseErrors).length > 0) {
+      errors.exercises ??= {};
+      errors.exercises[exercise.id] = exerciseErrors;
+    }
+  }
+
   return errors;
 }

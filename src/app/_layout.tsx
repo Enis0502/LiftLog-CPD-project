@@ -82,9 +82,17 @@ export default function RootLayout() {
               >
                 <Text style={{ color: theme.text.primary }}>Cancel</Text>
               </Pressable>
-            )
+            ),
           }}
         ></Stack.Screen>
+
+        <Stack.Screen
+          name="edit-workout/[id]"
+          options={{
+            title: "Edit workout",
+            presentation: "modal",
+          }}
+        />
       </Stack>
     </>
   );

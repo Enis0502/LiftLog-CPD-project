@@ -7,7 +7,14 @@ import { useTheme } from "@/hooks/useTheme";
 import { styles } from "@/style/styles";
 import formatDuration from "@/utils/formatDuration";
 import { workoutVolume } from "@/utils/workoutVolume";
-import { router, Stack, useLocalSearchParams } from "expo-router";
+import {
+  Link,
+  router,
+  Stack,
+  useFocusEffect,
+  useLocalSearchParams,
+} from "expo-router";
+import { useCallback, useState } from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -16,8 +23,13 @@ export default function WorkoutDetailsScreen() {
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
   console.log(id);
-  const selectedWorkout = getWorkout(id);
+  const [selectedWorkout, setSelectedWorkout] = useState(() => getWorkout(id));
 
+  useFocusEffect(
+    useCallback(() => {
+      setSelectedWorkout(getWorkout(id));
+    }, [id]),
+  );
   console.log(selectedWorkout);
 
   return (
@@ -44,6 +56,11 @@ export default function WorkoutDetailsScreen() {
           <Text style={[styles.t1, { color: theme.text.primary }]}>
             {selectedWorkout?.name}
           </Text>
+          {selectedWorkout.intensity && (
+            <Text style={{ color: theme.text.primary }}>
+              Intensity: {selectedWorkout.intensity}
+            </Text>
+          )}
           <Text style={{ color: theme.text.secondary }}>
             Completed at: 23.11{" "}
           </Text>
@@ -89,8 +106,20 @@ export default function WorkoutDetailsScreen() {
             <Text style={{color:theme.text.primary}}>Back to the workout list</Text>
           </Pressable> */}
           <Stack.Screen
-            options={{ title: selectedWorkout?.name }}
-          ></Stack.Screen>
+            options={{
+              title: selectedWorkout.name,
+              headerRight: () => (
+                <Link
+                  href={{
+                    pathname: "/edit-workout/[id]",
+                    params: { id: selectedWorkout.id },
+                  }}
+                >
+                  Edit
+                </Link>
+              ),
+            }}
+          />
           <Pressable
             onPress={() => {
               router.canGoBack()

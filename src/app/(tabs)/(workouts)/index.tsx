@@ -8,8 +8,8 @@ import { styles } from "@/style/styles";
 import { Workout } from "@/types";
 import confirmDelete from "@/utils/confirmDelete";
 import Feather from "@expo/vector-icons/Feather";
-import { Link, useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { Link, useFocusEffect, useRouter } from "expo-router";
+import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -39,36 +39,38 @@ export default function Index() {
   const [attempt, setAttempt] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
   const router = useRouter();
+
   async function refresh() {
     setRefreshing(true);
     try {
-      setWorkouts(await fetchWorkouts({ fail: attempt < 2 }));
+      setWorkouts(await fetchWorkouts());
     } catch {
-      <Text>refreshingggg...</Text>;
+      setStatus("error")
     } finally {
       setRefreshing(false);
     }
   }
-  useEffect(() => {
-    let ignore = false;
 
-    fetchWorkouts({ fail: attempt < 1 })
-      .then((data) => {
-        if (!ignore) {
-          setWorkouts(data);
-          setStatus("ready");
-        }
-      })
-      .catch(() => {
-        if (!ignore) {
-          setStatus("error");
-        }
-      });
-
-    return () => {
-      ignore = true;
-    };
-  }, [attempt]);
+  useFocusEffect(
+    useCallback(() => {
+      let ignore = false;
+      fetchWorkouts()
+        .then((data) => {
+          if (!ignore) {
+            setWorkouts(data);
+            setStatus("ready");
+          }
+        })
+        .catch(() => {
+          if (!ignore) {
+            setStatus("error");
+          }
+        });
+      return () => {
+        ignore = true;
+      };
+    }, [attempt]),
+  );
 
   function retry() {
     setStatus("loading");
@@ -208,11 +210,10 @@ export default function Index() {
             <Link href={"/new-workout"}>
               <Feather
                 name="plus"
-                style={{color:theme.text.highlight}}
+                style={{ color: theme.text.highlight }}
                 size={30}
               ></Feather>
             </Link>
-        
           </View>
         </View>
       }
