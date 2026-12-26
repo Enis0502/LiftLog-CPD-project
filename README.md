@@ -62,6 +62,18 @@ Join our community of developers creating universal apps.
 | Duration | number | numeric | required |
 | Reps | number | numeric | required |
 | Weight | number | decimal-pad | required |
+
+| State | Who needs it | Where it lives |
+|---|---|---|
+| values(including, exercises, sets and intensity) | Workout form | local useState in WorkoutForm |
+| refreshing | only the list | local useState |
+| form values, showErrors, saving | only for the form | local useState in WorkoutForm |
+| the workouts | lists, details, edit modal and profile statistics | global Zustand store |
+| loading status of workouts | every screen that shows workouts | global store |
+| selectedWorkout | workout details and edit modal | 	Selected from the global store using useWorkout(id) |
+| light or dark mode | every screen | device settings through useColorScheme|
+| attempt | workout list | Removed and replaced by the store's load action |
+
 =======
 ## Screenshot of tabs:
 <img width="944" height="2042" alt="cd7e2529-aa75-45df-a27d-e117818e4546" src="https://github.com/user-attachments/assets/7e81f6e0-3407-4eb7-bd22-c6a4722e41d9" />
