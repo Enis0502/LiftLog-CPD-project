@@ -55,6 +55,18 @@ Join our community of developers creating universal apps.
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
 
+## Selector that breals
+- Returning a new object from a Zustand selector on every render causes an infinite re-render loop because Object.is considers each new object different, even when its contents remain unchanged. This can be prevented by using separate selectors or useShallow.
+
+## Features
+
+| Feature | Description |
+| :--- | :--- |
+| **Global store** | Synchronize workout data across screens using Zustand. |
+| **Forgot to add previous ones, will add** | - |
+
+
+
 <<<<<<< HEAD
 | Field | Input | Keyboard | Rule |
 |---|---|---|---|
@@ -65,14 +77,15 @@ Join our community of developers creating universal apps.
 
 | State | Who needs it | Where it lives |
 |---|---|---|
-| values(including, exercises, sets and intensity) | Workout form | local useState in WorkoutForm |
+| values (including exercises, sets and intensity) | Workout form | Local useState in WorkoutForm |
 | refreshing | only the list | local useState |
-| form values, showErrors, saving | only for the form | local useState in WorkoutForm |
+| showErrors, saving, saveError | Workout form | Local useState in WorkoutForm |
 | the workouts | lists, details, edit modal and profile statistics | global Zustand store |
 | loading status of workouts | every screen that shows workouts | global store |
 | selectedWorkout | workout details and edit modal | 	Selected from the global store using useWorkout(id) |
 | light or dark mode | every screen | device settings through useColorScheme|
 | attempt | workout list | Removed and replaced by the store's load action |
+
 
 =======
 ## Screenshot of tabs:

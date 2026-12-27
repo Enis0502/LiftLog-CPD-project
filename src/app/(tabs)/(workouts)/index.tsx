@@ -2,16 +2,16 @@ import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
 import WorkoutCard from "@/components/WorkoutCard";
 import { FontSize, Spacing } from "@/constants/theme";
-import { fetchWorkouts } from "@/data/api";
 import { useTheme } from "@/hooks/useTheme";
+import { useWorkoutsStore } from "@/store/workouts-store";
 import { styles } from "@/style/styles";
-import { Workout } from "@/types";
 import confirmDelete from "@/utils/confirmDelete";
 import Feather from "@expo/vector-icons/Feather";
-import { Link, useFocusEffect, useRouter } from "expo-router";
-import { useCallback, useState } from "react";
+import { Link, useRouter } from "expo-router";
+import { useState } from "react";
 import {
   ActivityIndicator,
+  Alert,
   FlatList,
   Image,
   Text,
@@ -28,59 +28,33 @@ export default function Index() {
 
   const insets = useSafeAreaInsets();
   const theme = useTheme();
-
-  const [workouts, setWorkouts] = useState<Workout[]>([]);
-
-  const [status, setStatus] = useState<"loading" | "ready" | "error">(
-    "loading",
-  );
-
   //const [filter, setFilter] = useState<Filter>("All");
-  const [attempt, setAttempt] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
   const router = useRouter();
 
   async function refresh() {
     setRefreshing(true);
     try {
-      setWorkouts(await fetchWorkouts());
+      await refreshWorkouts();
     } catch {
-      setStatus("error")
+      Alert.alert("Could not refresh workouts.");
     } finally {
       setRefreshing(false);
     }
   }
 
-  useFocusEffect(
-    useCallback(() => {
-      let ignore = false;
-      fetchWorkouts()
-        .then((data) => {
-          if (!ignore) {
-            setWorkouts(data);
-            setStatus("ready");
-          }
-        })
-        .catch(() => {
-          if (!ignore) {
-            setStatus("error");
-          }
-        });
-      return () => {
-        ignore = true;
-      };
-    }, [attempt]),
-  );
+  const workouts = useWorkoutsStore((state) => state.workouts);
+  const status = useWorkoutsStore((state) => state.status);
+  const load = useWorkoutsStore((state) => state.load);
+  const refreshWorkouts = useWorkoutsStore((state) => state.refresh);
 
-  function retry() {
-    setStatus("loading");
-    setAttempt((a) => a + 1);
+  if (status === "idle" || status === "loading") {
+    return <ActivityIndicator style={{ flex: 1 }} />;
   }
 
-  if (status === "loading")
-    return <ActivityIndicator style={{ flex: 1 }}></ActivityIndicator>;
-
-  if (status === "error") return <ErrorState onRetry={retry} />;
+  if (status === "error") {
+    return <ErrorState onRetry={load} />;
+  }
 
   return (
     <FlatList
@@ -94,7 +68,7 @@ export default function Index() {
           style={{ width: cardWidth }}
           workout={item}
           onPress={() => router.push(`/workout/${item.id}`)}
-          onLongPress={() => confirmDelete({ workout: item, setWorkouts })}
+          onLongPress={() => confirmDelete(item)}
         />
       )}
       ListEmptyComponent={

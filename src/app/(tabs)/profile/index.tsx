@@ -1,20 +1,23 @@
 import AboutCard from "@/components/AboutCard";
+import EmptyState from "@/components/EmptyState";
 import ProfileAvatar from "@/components/ProfileAvatar";
 import { Spacing } from "@/constants/theme";
-import { workouts } from "@/data/workouts";
 import { useTheme } from "@/hooks/useTheme";
+import { useWorkoutsStore } from "@/store/workouts-store";
 import { styles } from "@/style/styles";
 import formatDuration from "@/utils/formatDuration";
 import { longestWorkout } from "@/utils/longestWorkout";
 import { workoutVolume } from "@/utils/workoutVolume";
 import { Link } from "expo-router";
-import { ScrollView, Text, View } from "react-native";
+import { ActivityIndicator, ScrollView, Text, View } from "react-native";
 
-//type ProfileProps = {workouts: Workout[]}
 
 export default function Profile() {
   const theme = useTheme();
+  const workouts = useWorkoutsStore((state) => state.workouts);
+  const status = useWorkoutsStore((state) => state.status);
   const longest = longestWorkout(workouts);
+
   return (
     <ScrollView
       contentContainerStyle={{
@@ -29,58 +32,71 @@ export default function Profile() {
       <Text style={{ color: theme.text.secondary, marginBottom: Spacing.md }}>
         enis.bulbulusic@stu.ibu.edu.ba
       </Text>
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          paddingVertical: Spacing.md,
-          borderTopWidth: 1,
-          borderBottomWidth: 1,
-          borderColor: theme.text.secondary,
-          marginBottom: Spacing.md,
-        }}
-      >
-        <View style={{ flex: 1, alignItems: "center" }}>
-          <Text style={[styles.t2, { color: theme.text.primary }]}>
-            {workouts.length}
-          </Text>
-          <Text style={{ color: theme.text.secondary }}>workouts</Text>
-        </View>
-
+      {status === "idle" || status === "loading" ? (
+        <ActivityIndicator style={{ flex: 1 }} />
+      ) : status === "error" ? (
+        <Text style={{ color: theme.text.danger }}>
+          Could not load workouts.
+        </Text>
+      ) : workouts.length === 0 ? (
+        <EmptyState
+          title="No workouts yet!"
+          message="Complete a workout to see your statistics."
+        />
+      ) : (
         <View
           style={{
-            width: 1,
-            height: 32,
-            backgroundColor: theme.text.secondary,
+            flexDirection: "row",
+            alignItems: "center",
+            paddingVertical: Spacing.md,
+            borderTopWidth: 1,
+            borderBottomWidth: 1,
+            borderColor: theme.text.secondary,
+            marginBottom: Spacing.md,
           }}
-        />
+        >
+          <View style={{ flex: 1, alignItems: "center" }}>
+            <Text style={[styles.t2, { color: theme.text.primary }]}>
+              {workouts.length}
+            </Text>
+            <Text style={{ color: theme.text.secondary }}>workouts</Text>
+          </View>
 
-        <View style={{ flex: 1, alignItems: "center" }}>
-          <Text style={[styles.t2, { color: theme.text.primary }]}>
-            {workouts.reduce((sum, w) => sum + workoutVolume(w), 0)}
-          </Text>
-          <Text style={{ color: theme.text.secondary }}>kg lifted</Text>
+          <View
+            style={{
+              width: 1,
+              height: 32,
+              backgroundColor: theme.text.secondary,
+            }}
+          />
+
+          <View style={{ flex: 1, alignItems: "center" }}>
+            <Text style={[styles.t2, { color: theme.text.primary }]}>
+              {workouts.reduce((sum, w) => sum + workoutVolume(w), 0)}
+            </Text>
+            <Text style={{ color: theme.text.secondary }}>kg lifted</Text>
+          </View>
+
+          <View
+            style={{
+              width: 1,
+              height: 32,
+              backgroundColor: theme.text.secondary,
+            }}
+          />
+
+          <View style={{ flex: 1, alignItems: "center" }}>
+            <Text style={[styles.t2, { color: theme.text.highlight }]}>
+              {longest && (
+                <Link href={`/workout/${longest.id}`}>
+                  {longest ? formatDuration(longest.duration) : "-"}
+                </Link>
+              )}
+            </Text>
+            <Text style={{ color: theme.text.secondary }}>longest</Text>
+          </View>
         </View>
-
-        <View
-          style={{
-            width: 1,
-            height: 32,
-            backgroundColor: theme.text.secondary,
-          }}
-        />
-
-        <View style={{ flex: 1, alignItems: "center" }}>
-          <Text style={[styles.t2, { color: theme.text.highlight }]}>
-            {longest && (
-              <Link href={`/workout/${longest.id}`}>
-                {longest ? formatDuration(longest.duration) : "-"}
-              </Link>
-            )}
-          </Text>
-          <Text style={{ color: theme.text.secondary }}>longest</Text>
-        </View>
-      </View>
+      )}
       <View
         style={{
           width: "100%",

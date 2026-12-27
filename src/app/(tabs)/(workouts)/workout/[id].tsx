@@ -2,20 +2,20 @@ import EmptyState from "@/components/EmptyState";
 import ExerciseCard from "@/components/ExerciseCard";
 import WorkoutDetailsCard from "@/components/WorkoutDetailsCard";
 import { Spacing } from "@/constants/theme";
-import { getWorkout } from "@/data/api";
 import { useTheme } from "@/hooks/useTheme";
+import { useWorkout, useWorkoutsStore } from "@/store/workouts-store";
 import { styles } from "@/style/styles";
 import formatDuration from "@/utils/formatDuration";
 import { workoutVolume } from "@/utils/workoutVolume";
+import { Link, router, Stack, useLocalSearchParams } from "expo-router";
 import {
-  Link,
-  router,
-  Stack,
-  useFocusEffect,
-  useLocalSearchParams,
-} from "expo-router";
-import { useCallback, useState } from "react";
-import { Image, Pressable, ScrollView, Text, View } from "react-native";
+  ActivityIndicator,
+  Image,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function WorkoutDetailsScreen() {
@@ -23,14 +23,17 @@ export default function WorkoutDetailsScreen() {
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
   console.log(id);
-  const [selectedWorkout, setSelectedWorkout] = useState(() => getWorkout(id));
 
-  useFocusEffect(
-    useCallback(() => {
-      setSelectedWorkout(getWorkout(id));
-    }, [id]),
-  );
-  console.log(selectedWorkout);
+  const selectedWorkout = useWorkout(id);
+  const status = useWorkoutsStore((state) => state.status);
+
+  if (status !== "ready") {
+    <ActivityIndicator
+      style={{ flex: 1 }}
+      size={"large"}
+      color={theme.text.highlight}
+    ></ActivityIndicator>;
+  }
 
   return (
     <View style={{ flex: 1 }}>

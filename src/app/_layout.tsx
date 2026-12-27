@@ -1,7 +1,9 @@
 import { FontSize } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useWorkoutsStore } from "@/store/workouts-store";
 import { Link, router, Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { useEffect } from "react";
 import { Pressable, Text } from "react-native";
 
 /*
@@ -27,6 +29,11 @@ export const unstable_settings = {
 
 export default function RootLayout() {
   const theme = useTheme();
+  const load = useWorkoutsStore((state) => state.load);
+  useEffect(() => {
+    load();
+    console.log("load triggered");
+  }, [load]);
   return (
     <>
       <StatusBar style="auto" />

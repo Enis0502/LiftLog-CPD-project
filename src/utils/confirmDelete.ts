@@ -1,23 +1,16 @@
+import { useWorkoutsStore } from "@/store/workouts-store";
 import { Workout } from "@/types";
-import { Dispatch, SetStateAction } from "react";
 import { Alert } from "react-native";
 
-type ConfirmDeleteProps = {
-  workout: Workout;
-  setWorkouts: Dispatch<SetStateAction<Workout[]>>;
-};
 
-export default function confirmDelete({
-  workout,
-  setWorkouts,
-}: ConfirmDeleteProps) {
+
+export default function confirmDelete(workout: Workout) {
   Alert.alert("Delete workout?", `Workout "${workout.name}" will be deleted.`, [
     { text: "Cancel", style: "cancel" },
     {
       text: "Delete",
       style: "destructive",
-      onPress: () =>
-        setWorkouts((prev) => prev.filter((w) => w.id !== workout.id)),
+      onPress: () => useWorkoutsStore.getState().deleteWorkout(workout.id),
     },
   ]);
 }

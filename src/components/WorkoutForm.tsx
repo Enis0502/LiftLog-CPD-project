@@ -11,9 +11,12 @@ import {
 } from "@/types";
 import { validateWorkout, type WorkoutFormErrors } from "@/utils/validate";
 import { toWorkoutData } from "@/utils/workoutForm";
-import { Stack, useFocusEffect, useRouter } from "expo-router";
-import { useHeaderHeight } from "expo-router/build/react-navigation/index.js";
-import { useCallback, useRef, useState } from "react";
+import { Stack, useNavigation, useRouter } from "expo-router";
+import {
+  useHeaderHeight,
+  usePreventRemove,
+} from "expo-router/build/react-navigation/index.js";
+import { useRef, useState } from "react";
 import {
   ActivityIndicator,
   Keyboard,
@@ -37,10 +40,7 @@ function newExercise(id: number, setId: number): DraftExercise {
 type Props = {
   initialValues: WorkoutFormValues | null;
   submitLabel: string;
-  onSubmit: (
-    data: Omit<Workout, "id">,
-    signal: AbortSignal,
-  ) => Promise<Workout>;
+  onSubmit: (data: Omit<Workout, "id">) => Promise<Workout>;
 };
 
 export default function WorkoutForm({
@@ -86,7 +86,10 @@ export default function WorkoutForm({
   const router = useRouter();
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
-  const pendingSave = useRef<AbortController | null>(null);
+
+  const navigation = useNavigation();
+  const savingRef = useRef(false);
+  const allowDismiss = usePreventRemove(saving);
 
   function addExercise() {
     const exercise = newExercise(newId(), newId());
@@ -122,49 +125,48 @@ export default function WorkoutForm({
     setValues((v) => ({ ...v, [key]: value }));
   }
 
+  function close(saved?: Workout) {
+  if (!navigation.isFocused()) return;
+
+  if (router.canGoBack()) {
+    router.back();
+  } else if (initialValues && saved) {
+    router.replace({
+      pathname: "/workout/[id]",
+      params: { id: saved.id },
+    });
+  } else {
+    router.replace("/(tabs)/(workouts)");
+  }
+}
+
   async function save() {
     setShowErrors(true);
 
-    if (Object.keys(errors).length > 0 || pendingSave.current) {
+    if (Object.keys(errors).length > 0 || savingRef.current) {
       return;
     }
 
-    const request = new AbortController();
-
-    pendingSave.current = request;
+    savingRef.current = true;
     setSaving(true);
     setSaveError("");
-
     Keyboard.dismiss();
 
-    try {
-      const workout = toWorkoutData(values);
+    let saved: Workout;
 
-      await onSubmit(workout, request.signal);
+    try {
+      saved = await onSubmit(toWorkoutData(values));
     } catch {
-      if (!request.signal.aborted) {
-        setSaveError("Could not save your workout. Tap Done to retry.");
-      }
+      setSaveError(`Could not save your workout. Tap ${submitLabel} to retry.`);
       return;
     } finally {
-      pendingSave.current = null;
+      savingRef.current = false;
       setSaving(false);
     }
 
-    if (request.signal.aborted) return;
-
-    if (router.canGoBack()) {
-      router.back();
-    } else {
-      router.replace("/(tabs)/(workouts)");
-    }
+    allowDismiss();
+    close(saved);
   }
-
-  useFocusEffect(
-    useCallback(() => {
-      return () => pendingSave.current?.abort();
-    }, []),
-  );
 
   return (
     <KeyboardAvoidingView

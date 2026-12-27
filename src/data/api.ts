@@ -17,14 +17,9 @@ export function getWorkout(id: string): Workout | undefined {
 
 export async function saveWorkout(
   data: Omit<Workout, "id">,
-  signal?: AbortSignal,
 ): Promise<Workout> {
   await wait(600);
-
-  if (signal?.aborted) {
-    throw new Error("Save cancelled");
-  }
-
+  
   const id = Math.max(0, ...workouts.map((w) => w.id)) + 1;
 
   const workout: Workout = {
@@ -41,13 +36,8 @@ export async function saveWorkout(
 export async function updateWorkout(
   id: number,
   data: Omit<Workout, "id">,
-  signal?: AbortSignal,
 ): Promise<Workout> {
   await wait(600);
-
-  if (signal?.aborted) {
-    throw new Error("Update cancelled");
-  }
 
   const index = workouts.findIndex(
     (workout) => workout.id === id,
@@ -62,4 +52,14 @@ export async function updateWorkout(
   workouts[index] = updated;
 
   return updated;
+}
+
+export function deleteWorkout(id: number): void {
+  const index = workouts.findIndex(
+    (workout) => workout.id === id
+  );
+
+  if (index === -1) return;
+
+  workouts.splice(index, 1);
 }
