@@ -2,7 +2,7 @@ import { Workout } from "@/types";
 
 export const workouts2: Workout[] = [];
 
-export const workouts: Workout[] = [
+export const sampleWorkouts: Workout[] = [
   {
     id: 1,
     name: "Upper body",
