@@ -94,3 +94,18 @@ Join our community of developers creating universal apps.
 <img width="944" height="2042" alt="89f9670c-da90-4dd6-aa54-4efdc4f7935d" src="https://github.com/user-attachments/assets/726ce030-d40c-4272-9893-f9b9e921cdca" />
 
 >>>>>>> ce2f1a1e677c128895f94c42a2376f772c51e55d
+
+## Saved on the device 
+
+| State | Saved | Reason |
+|---|---|---|
+| workouts | yes | User enters all the data related to workouts. | 
+| refreshing | no | Temporary state used during refreshing. |
+| profile statistics | no | All values on the profile tab are derived from already existing workout data. |
+| workout filtering | no | Derived value from original workout list, only used in workout list screen. |
+| form values | no | Temporary input values until the form is submitted. |
+| showError, saving, saveError | no |Temporary UI states used while completing the form. |
+| status | no | Temporary loading state that will be removed. |
+| hydrated | no | Must start as false on every application startup. |
+| selectedWorkout | no | Retrieved from the workut list using workout's id |
+| Light or dark mode | no | Determined by device's appereance settings |
