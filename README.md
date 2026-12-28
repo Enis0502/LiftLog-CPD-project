@@ -63,6 +63,7 @@ Join our community of developers creating universal apps.
 | Feature | Description |
 | :--- | :--- |
 | **Global store** | Synchronize workout data across screens using Zustand. |
+| **Data saved on device** | Local data, no more fake server calls |
 | **Forgot to add previous ones, will add** | - |
 
 

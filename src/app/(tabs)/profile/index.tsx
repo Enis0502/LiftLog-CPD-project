@@ -1,7 +1,8 @@
 import AboutCard from "@/components/AboutCard";
 import EmptyState from "@/components/EmptyState";
 import ProfileAvatar from "@/components/ProfileAvatar";
-import { Spacing } from "@/constants/theme";
+import { FontSize, Spacing } from "@/constants/theme";
+import { sampleWorkouts } from "@/data/sampleWorkouts";
 import { useTheme } from "@/hooks/useTheme";
 import { useWorkoutsStore } from "@/store/workouts-store";
 import { styles } from "@/style/styles";
@@ -9,13 +10,40 @@ import formatDuration from "@/utils/formatDuration";
 import { longestWorkout } from "@/utils/longestWorkout";
 import { workoutVolume } from "@/utils/workoutVolume";
 import { Link } from "expo-router";
-import { ActivityIndicator, ScrollView, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  Alert,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
+} from "react-native";
 
 export default function Profile() {
   const theme = useTheme();
   const workouts = useWorkoutsStore((state) => state.workouts);
   const hydrated = useWorkoutsStore((state) => state.hydrated);
   const longest = longestWorkout(workouts);
+
+  async function resetWorkouts() {
+    await useWorkoutsStore.persist.clearStorage();
+    useWorkoutsStore.setState({ workouts: sampleWorkouts });
+  }
+
+  function confirmReset() {
+    {
+      Alert.alert("Delete workout data?", `All workout data will be deleted.`, [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Delete",
+          style: "destructive",
+          onPress: () => {
+            resetWorkouts();
+          },
+        },
+      ]);
+    }
+  }
 
   return (
     <ScrollView
@@ -111,6 +139,20 @@ export default function Profile() {
           title="Weight unit"
           text="Used across your workouts"
         />
+
+        <Pressable
+          style={{
+            backgroundColor: theme.cardBackground,
+            borderRadius: 15,
+            alignItems: "center",
+            padding: Spacing.md,
+          }}
+          onPress={confirmReset}
+        >
+          <Text style={{ color: theme.text.danger, fontSize: FontSize.lg }}>
+            Remove data
+          </Text>
+        </Pressable>
       </View>
     </ScrollView>
   );
