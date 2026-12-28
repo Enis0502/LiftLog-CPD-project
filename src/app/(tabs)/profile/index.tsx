@@ -11,11 +11,10 @@ import { workoutVolume } from "@/utils/workoutVolume";
 import { Link } from "expo-router";
 import { ActivityIndicator, ScrollView, Text, View } from "react-native";
 
-
 export default function Profile() {
   const theme = useTheme();
   const workouts = useWorkoutsStore((state) => state.workouts);
-  const status = useWorkoutsStore((state) => state.status);
+  const hydrated = useWorkoutsStore((state) => state.hydrated);
   const longest = longestWorkout(workouts);
 
   return (
@@ -32,12 +31,8 @@ export default function Profile() {
       <Text style={{ color: theme.text.secondary, marginBottom: Spacing.md }}>
         enis.bulbulusic@stu.ibu.edu.ba
       </Text>
-      {status === "idle" || status === "loading" ? (
+      {!hydrated ? (
         <ActivityIndicator style={{ flex: 1 }} />
-      ) : status === "error" ? (
-        <Text style={{ color: theme.text.danger }}>
-          Could not load workouts.
-        </Text>
       ) : workouts.length === 0 ? (
         <EmptyState
           title="No workouts yet!"

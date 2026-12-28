@@ -25,9 +25,9 @@ export default function WorkoutDetailsScreen() {
   console.log(id);
 
   const selectedWorkout = useWorkout(id);
-  const status = useWorkoutsStore((state) => state.status);
+  const hydrated = useWorkoutsStore((state) => state.hydrated);
 
-  if (status !== "ready") {
+  if (!hydrated) {
     <ActivityIndicator
       style={{ flex: 1 }}
       size={"large"}

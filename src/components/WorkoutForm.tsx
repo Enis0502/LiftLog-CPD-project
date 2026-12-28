@@ -40,7 +40,7 @@ function newExercise(id: number, setId: number): DraftExercise {
 type Props = {
   initialValues: WorkoutFormValues | null;
   submitLabel: string;
-  onSubmit: (data: Omit<Workout, "id">) => Promise<Workout>;
+  onSubmit: (data: Omit<Workout, "id">) => Workout;
 };
 
 export default function WorkoutForm({
@@ -140,7 +140,7 @@ export default function WorkoutForm({
   }
 }
 
-  async function save() {
+  function save() {
     setShowErrors(true);
 
     if (Object.keys(errors).length > 0 || savingRef.current) {
@@ -155,7 +155,7 @@ export default function WorkoutForm({
     let saved: Workout;
 
     try {
-      saved = await onSubmit(toWorkoutData(values));
+      saved = onSubmit(toWorkoutData(values));
     } catch {
       setSaveError(`Could not save your workout. Tap ${submitLabel} to retry.`);
       return;

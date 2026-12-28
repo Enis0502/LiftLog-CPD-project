@@ -1,14 +1,13 @@
 import EmptyState from "@/components/EmptyState";
 import WorkoutForm from "@/components/WorkoutForm";
-import { getWorkout } from "@/data/api";
-import { useWorkoutsStore } from "@/store/workouts-store";
+import { useWorkout, useWorkoutsStore } from "@/store/workouts-store";
 import { toFormValues } from "@/utils/workoutForm";
 import { useLocalSearchParams } from "expo-router";
 
 export default function EditWorkout() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const updateWorkout = useWorkoutsStore((state) => state.updateWorkout);
-  const workout = getWorkout(id);
+  const workout = useWorkout(id);
 
   if (!workout) {
     return (

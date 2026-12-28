@@ -1,4 +1,4 @@
-import { sampleWorkouts } from "@/data/workouts";
+import { sampleWorkouts } from "@/data/sampleWorkouts";
 import { Workout } from "@/types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
@@ -45,6 +45,9 @@ export const useWorkoutsStore = create<WorkoutsState>()(
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (state) => ({ workouts: state.workouts }),
       version: 1,
+      onRehydrateStorage: () => () => {
+        useWorkoutsStore.setState({hydrated: true})
+      }
     },
   ),
 );

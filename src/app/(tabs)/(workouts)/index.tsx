@@ -32,28 +32,32 @@ export default function Index() {
   const [refreshing, setRefreshing] = useState(false);
   const router = useRouter();
 
-  async function refresh() {
-    setRefreshing(true);
-    try {
-      await refreshWorkouts();
-    } catch {
-      Alert.alert("Could not refresh workouts.");
-    } finally {
-      setRefreshing(false);
-    }
-  }
+  // async function refresh() {
+  //   setRefreshing(true);
+  //   try {
+  //     await refreshWorkouts();
+  //   } catch {
+  //     Alert.alert("Could not refresh workouts.");
+  //   } finally {
+  //     setRefreshing(false);
+  //   }
+  // }
 
   const workouts = useWorkoutsStore((state) => state.workouts);
-  const status = useWorkoutsStore((state) => state.status);
-  const load = useWorkoutsStore((state) => state.load);
-  const refreshWorkouts = useWorkoutsStore((state) => state.refresh);
+  const hydrated = useWorkoutsStore((state) => state.hydrated);
+  //const load = useWorkoutsStore((state) => state.load);
+//  const refreshWorkouts = useWorkoutsStore((state) => state.refresh);
 
-  if (status === "idle" || status === "loading") {
-    return <ActivityIndicator style={{ flex: 1 }} />;
-  }
+  // if (status === "idle" || status === "loading") {
+  //   return <ActivityIndicator style={{ flex: 1 }} />;
+  // }
 
-  if (status === "error") {
-    return <ErrorState onRetry={load} />;
+  // if (status === "error") {
+  //   return <ErrorState onRetry={load} />;
+  // }
+
+  if(!hydrated) {
+     <ActivityIndicator style={{flex: 1}}></ActivityIndicator>
   }
 
   return (
@@ -78,7 +82,7 @@ export default function Index() {
         />
       }
       refreshing={refreshing}
-      onRefresh={refresh}
+      //onRefresh={refresh}
       contentContainerStyle={{
         padding: Spacing.md,
         paddingBottom: Spacing.md + insets.bottom,

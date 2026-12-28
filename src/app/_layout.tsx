@@ -29,11 +29,7 @@ export const unstable_settings = {
 
 export default function RootLayout() {
   const theme = useTheme();
-  const load = useWorkoutsStore((state) => state.load);
-  useEffect(() => {
-    load();
-    console.log("load triggered");
-  }, [load]);
+  
   return (
     <>
       <StatusBar style="auto" />
